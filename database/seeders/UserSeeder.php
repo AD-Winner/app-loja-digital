@@ -32,8 +32,8 @@ class UserSeeder extends Seeder
         ]);
 
         ##-- Designar Perfil para utilizador desenvolvedor
-        $dev->assignRole('sadmin');
+        $dev->assignRole('super_admin');
         ##-- Designar Perfil para utilizador Administrador
-        $admin->assignRole('admin');
+        $admin->assignRole('super_admin');
     }
 }
