@@ -14,7 +14,7 @@ class Despesa extends Model
      protected $fillable = [
         'codigo_despesa',
         'motivo_despesa',
-        'compravativo_despesa',
+        'comprovativo_despesa',
         'valor_despesa',
 
         'colaborador_id',
@@ -32,7 +32,7 @@ class Despesa extends Model
         }
 
         public function loja(){
-            return $this->belongsTo(Colaborador::class);
+            return $this->belongsTo(Loja::class);
         }
     public function insertedBy()
     {
@@ -47,6 +47,37 @@ class Despesa extends Model
         return $this->belongsTo(User::class, 'deleted_by');
     }
 
+
+    public static function boot(){
+        parent::boot();
+        static::creating(function($despesa){
+
+        // Garantir que loja_id está definido
+        if(!$despesa->loja_id){
+            throw new \Exception("Loja não definida para gerar cédigo de despesa.");
+        }
+
+        //Busca a loja
+        // $loja = Loja::find($despesa->loja_id);
+
+        // if(!$loja){
+        //     throw new \Exception("Loja não encontrada para gerar codigo.");
+        // }
+
+        //Gerar hash curto de 4 caracteres
+        $hash = strtoupper(substr(md5(uniqid()), 0,4));
+        //Criar codigo final
+        // $despesa->codigo_despesa = "{$loja->cod_loja}-{$hash}";
+        $despesa->codigo_despesa = $hash;
+
+
+        // Contar despesas existentes
+        // $total = $loja->despesas()->count() + 1;
+
+        // Gerar código final
+        // $despesa->codigo_despesa = $loja->codigo_loja . '-' . $total;
+        });
+    }
 
 
 }

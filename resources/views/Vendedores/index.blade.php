@@ -33,8 +33,8 @@
                             </div>
                         @endforeach
                     </div>
-                </div>
-            </div>
+                </div> <!-- Fim de Card body de venda-->
+            </div><!-- Fim de Card de venda-->
         </div>
         <div class="col-lg-5 col-md-6">
             <div class="card shadow-sm border-0 h-100 bg-light">

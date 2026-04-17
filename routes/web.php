@@ -114,10 +114,15 @@ Route::middleware('auth')->group(function () {
 
      Route::prefix('produtos')->group( function(){
         Route::get('', [App\Http\Controllers\ProdutoController::class, 'index'])->name('produto.index');
+        Route::post('/store', [App\Http\Controllers\ProdutoController::class, 'store'])->name('produto.store');
+        Route::put('/update/{produto}', [App\Http\Controllers\ProdutoController::class, 'update'])->name('produto.update');
      });
 
      Route::prefix('despesas')->group( function(){
         Route::get('', [App\Http\Controllers\DespesaController::class, 'index'])->name('despesa.index');
+        Route::post('/store', [App\Http\Controllers\DespesaController::class, 'store'])->name('despesa.store');
+        Route::put('/update/{despesa}', [App\Http\Controllers\DespesaController::class, 'update'])->name('despesa.update');
+        Route::delete('/destroy/{despesa}', [App\Http\Controllers\DespesaController::class, 'destroy'])->name('despesa.destroy');
     });
 
      Route::prefix('transacao')->group( function(){

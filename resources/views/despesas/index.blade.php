@@ -2,12 +2,12 @@
 
 @section('content')
 <div class="container ">
-    <div class="modal fade" id="AdicionarColaboradorModal" tabindex="-1" role="dialog" aria-labelledby="AdicionarColaboradorModalLongTitle" aria-hidden="true">
+    <div class="modal fade" id="AdicionarDespesaModal" tabindex="-1" role="dialog" aria-labelledby="AdicionarDespesaModalLongTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" role="document">
             <div class="modal-content">
                 <div class="modal-header">
                 <!--Titre de modal-->
-                    <h6 class="h6 modal-title fs-5 font-weight-bold text-primary" id="AdicionarColaboradorModalLongTitle">
+                    <h6 class="h6 modal-title fs-5 font-weight-bold text-primary" id="AdicionarDespesaModalLongTitle">
 
                      {{-- @can('despesa.criar') <!--Permissao So para quem pode criar loja--> --}}
                         <i class="fas fa-plus"></i>
@@ -22,18 +22,12 @@
                 </div>
                <!-- Corp de Modal-->
                <div class="modal-body">
-                <form method="POST" action="">
+                <form method="POST" action="{{ route('despesa.store') }}">
                         @csrf
 
+
                          <!-- CHAMPS POUR PERFIL DE L'UTILISATEUR -->
-
-
-
                             {{-- Tipo de Lojas --}}
-
-
-
-
                             {{-- SO SUPER ADMINISTRADOR PODE ESCOLHER EMPRESARIO DA LOJA CASO NECESSAIO,  --}}
                             @role('super_admin')
                                 <div class="row mb-3">
@@ -48,9 +42,6 @@
                                     </div>
                                 </div>
                             @endrole
-
-
-
                             <div class="row mb-3">
                                 <label for="motivo_despesa" class="col-md-4 col-form-label text-md-end">{{ __('Motivo:') }}</label>
                                 <div class="col-md-6">
@@ -66,7 +57,7 @@
                             <div class="row mb-3">
                                 <label for="valor_despesa" class="col-md-4 col-form-label text-md-end">{{ __('Valor:') }}</label>
                                 <div class="col-md-6">
-                                    <input id="valor_despesa" type="text" class="form-control @error('valor_despesa') is-invalid @enderror" name="valor_despesa" value="{{ old('morada') }}" required autocomplete="morada" autofocus>
+                                    <input id="valor_despesa" type="text" class="form-control @error('valor_despesa') is-invalid @enderror" name="valor_despesa" value="{{ old('valor_despesa') }}" required autocomplete="morada" autofocus>
 
                                     @error('valor_despesa')
                                         <span class="invalid-feedback" role="alert">
@@ -77,10 +68,10 @@
                             </div>
 
                             <div class="row mb-3">
-                                <label for="compravativo_despesa" class="col-md-4 col-form-label text-md-end">{{ __('Observação: ') }}</label>
+                                <label for="comprovativo_despesa" class="col-md-4 col-form-label text-md-end">{{ __('Observação: ') }}</label>
                                 <div class="col-md-6">
-                                    <input id="compravativo_despesa" type="text" class="form-control @error('compravativo_despesa') is-invalid @enderror" name="compravativo_despesa" value="{{ old('compravativo_despesa') }}" required autocomplete="descricao_loja" autofocus>
-                                    @error('compravativo_despesa')
+                                    <input id="comprovativo_despesa" type="text" class="form-control @error('comprovativo_despesa') is-invalid @enderror" name="comprovativo_despesa" value="{{ old('comprovativo_despesa') }}" required autocomplete="comprovativo_despesa" autofocus>
+                                    @error('comprovativo_despesa')
                                         <span class="invalid-feedback" role="alert">
                                             <strong>{{ $message }}</strong>
                                         </span>
@@ -88,7 +79,7 @@
                                 </div>
                             </div>
 
-                          
+
                             <!-- CHAMPS POUR PERFIL DE L'UTILISATEUR -->
 
                             <div class="modal-footer">
@@ -104,77 +95,74 @@
 
 
     {{-- EDITAR USUARIO MODAL --}}
-                <div class="modal fade" id="EditarLojaModal" tabindex="-1" aria-labelledby="tituloEditarLoja" aria-hidden="true">
+                <div class="modal fade" id="EditarDespesaModal" tabindex="-1" aria-labelledby="tituloEditarDespesa" aria-hidden="true">
                     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
                         <div class="modal-content">
                             <div class="modal-header text-center">
-                                <h6 class="modal-title fs-5 h6 font-weight-bold text-primary" id="tituloEditarLoja">
+                                <h6 class="modal-title fs-5 h6 font-weight-bold text-primary" id="tituloEditarDespesa">
                                     {{-- <i class="fas fa-store-alt"></i> --}}
                                     <i class="fas fa-edit me-2"></i>
                                     {{-- Titulo de modal para atualizar loja --}}
-                                  {{ __('Atualizar informações da Loja') }}
+                                  {{ __('Atualizar informações da Despesa') }}
                                 </h6>
                                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                             </div>
                             <!-- Corp de Modal-->
-                            <form method="POST"  action="" id="formEditarLoja">
-                                <input type="hidden" id="route-update-loja" value="{{ route('loja.update', ':id') }}">
+                            <form method="POST"  action="" id="formEditarDespesa">
+                                <input type="hidden" id="route-update-despesa" value="{{ route('despesa.update', ':id') }}">
                                 @csrf
                                 @method('PUT')
                                 <div class="modal-body">
-
-
-
-
-
-
-                            {{-- SO SUPER ADMINISTRADOR PODE ESCOLHER EMPRESARIO DA LOJA CASO NECESSAIO,  --}}
-
-
-
-
-
                                     {{-- Editar colaborador responsável --}}
                                     {{-- editar descrição da loja --}}
-                                    <div class="row mb-3">
-                                        <label for="edit-descricao-loja" class="col-md-4 col-form-label text-md-end">{{ __('Descrição: ') }}</label>
-                                        <div class="col-md-6">
-                                            <input id="edit-descricao-loja" type="text" class="form-control @error('descricao_loja') is-invalid @enderror" name="descricao_loja" value="{{ old('descricao_loja') }}" required autocomplete="descricao_loja" autofocus>
-                                            @error('descricao_loja')
-                                                <span class="invalid-feedback" role="alert">
-                                                    <strong>{{ $message }}</strong>
-                                                </span>
-                                            @enderror
-                                        </div>
-                                    </div>
+                                <div class="row mb-3">
+                                <label for="edit_motivo_despesa" class="col-md-4 col-form-label text-md-end">{{ __('Motivo:') }}</label>
+                                <div class="col-md-6">
+                                    <input id="edit_motivo_despesa" type="text" class="form-control @error('edit_motivo_despesa') is-invalid @enderror"
+                                    name="edit_motivo_despesa" value="{{ old('edit_motivo_despesa') }}" required autocomplete="edit_motivo_despesa" autofocus>
+                                    @error('edit_motivo_despesa')
+                                        <span class="invalid-feedback" role="alert">
+                                            <strong>{{ $message }}</strong>
+                                        </span>
+                                    @enderror
+                                </div>
+                            </div>
 
-                                     <div class="row mb-3">
-                                        <label for="edit-loja-morada" class="col-md-4 col-form-label text-md-end">{{ __('Morada:') }}</label>
-                                        <div class="col-md-6">
-                                            <input id="edit-loja-morada" type="text" class="form-control @error('morada') is-invalid @enderror" name="morada" value="{{ old('morada') }}" required autocomplete="morada" autofocus>
+                            <div class="row mb-3">
+                                <label for="edit_valor_despesa" class="col-md-4 col-form-label text-md-end">{{ __('Valor:') }}</label>
+                                <div class="col-md-6">
+                                    <input id="edit_valor_despesa" type="text" class="form-control
+                                    @error('valor_despesa') is-invalid @enderror"
+                                    name="edit_valor_despesa" value="{{ old('edit_valor_despesa') }}"
+                                    required autocomplete="edit_valor_despesa" autofocus>
 
-                                            @error('morada')
-                                                <span class="invalid-feedback" role="alert">
-                                                    <strong>{{ $message }}</strong>
-                                                </span>
-                                            @enderror
-                                        </div>
-                                    </div>
+                                    @error('edit_valor_despesa')
+                                        <span class="invalid-feedback" role="alert">
+                                            <strong>{{ $message }}</strong>
+                                        </span>
+                                    @enderror
+                                </div>
+                            </div>
 
-                                     <div class="row mb-3">
-                                        <label for="edit-tel-loja" class="col-md-4 col-form-label text-md-end">{{ __('Contacto : ') }}</label>
-                                        <div class="col-md-6">
-                                            <input id="edit-tel-loja" type="text" class="form-control @error('tel_loja') is-invalid @enderror" name="tel_loja" value="{{ old('tel_loja') }}" required autocomplete="tel_loja" autofocus>
-                                            @error('tel_loja')
-                                                <span class="invalid-feedback" role="alert">
-                                                    <strong>{{ $message }}</strong>
-                                                </span>
-                                            @enderror
-                                        </div>
-                                    </div>
+                            <div class="row mb-3">
+                                <label for="edit_comprovativo_despesa" class="col-md-4 col-form-label text-md-end">{{ __('Observação: ') }}</label>
+                                <div class="col-md-6">
+                                    <input id="edit_comprovativo_despesa" type="text" class="form-control
+                                    @error('edit_comprovativo_despesa') is-invalid @enderror"
+                                    name="edit_comprovativo_despesa" value="{{ old('edit_comprovativo_despesa') }}"
+                                    required autocomplete="edit_comprovativo_despesa" autofocus>
+                                    @error('edit_comprovativo_despesa')
+                                        <span class="invalid-feedback" role="alert">
+                                            <strong>{{ $message }}</strong>
+                                        </span>
+                                    @enderror
+                                </div>
+                            </div>
+
+
                                 </div>
                              <div class="modal-footer">
-                                <button type="submit" form="formEditarLoja" class="btn btn-md btn-outline-primary    rounded-pill">
+                                <button type="submit" form="formEditarDespesa" class="btn btn-md btn-outline-primary    rounded-pill">
                                     {{ __('Atualizar') }}
                                 </button>
                             </div>
@@ -184,30 +172,30 @@
         </div>
     {{-- FIM DO MODAL EDITAR USUARIO --}}
     {{-- EXCLUIR USUARIO MODAL --}}
-        <div class="modal fade" id="ExlcuirLojaModal" tabindex="-1" aria-labelledby="tituloExcluirCColaborador" aria-hidden="true">
+        <div class="modal fade" id="ExlcuirDespesaModal" tabindex="-1" aria-labelledby="tituloExcluirDespesa" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h1 class="modal-title fs-5 text-primary" id="tituloExcluirLoja">
+                        <h1 class="modal-title fs-5 text-primary" id="tituloExcluirDespesa">
                             <i class="fas fa-trash text-primary"></i>
                             {{-- <i class="fas fa-times text-danger"></i>   --}}
-                            {{ __('Excluir Loja') }}
+                            {{ __('Excluir Despesa') }}
                         </h1>
                         <button type="button" class="btn-close btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
                         <p class="text-center m-0">
-                            {{ __('Tem certeza que deseja excluir esta loja ?') }}
+                            {{ __('Tem certeza que deseja excluir dados da Despesa ?') }}
                         </p>
                            <div class=" text-center">
                                 <p class="mb-1">
                                     <strong class="text-primary">{{ __('Código :') }}</strong>
-                                    <span id="delete-loja-codigo" class="text-dark fw-bold"></span>
+                                    <span id="delete-despesa-codigo" class="text-dark fw-bold"></span>
 
 
                                 <p class="mb-0 mt-0">
-                                    <strong class="text-primary">{{ __('Descrição : ') }}</strong>
-                                    <span id="delete-loja-descricao" class="text-dark fw-bold"></span>
+                                    <strong class="text-primary">{{ __('Motivo : ') }}</strong>
+                                    <span id="delete-despesa-motivo" class="text-dark fw-bold"></span>
                                 </p>
                                  {{-- <p class="mb-0">
                                     <strong class="text-primary">Perfil:</strong>
@@ -217,7 +205,7 @@
                     </div>
                     <div class="modal-footer d-flex justify-content-center">
                         <form action="" id="formExcluirLoja" method="POST" class="d-inline-block" onsubmit="">
-                            <input type="hidden" id="route-delete-loja" value="{{ route('loja.destroy', ':id') }}">
+                            <input type="hidden" id="route-delete-despesa" value="{{ route('despesa.destroy', ':id') }}">
                             @csrf
                             @method('DELETE')
                             <button type="submit" id="btnConfirmDelete" class="btn btn-md btn-outline-primary rounded-pill font-weight-bold px-3">
@@ -242,8 +230,6 @@
                 <div class="card-header">
                     <i class="fas fa-file-invoice-dollar"></i>
                     {{ __('Despesas') }}
-
-
                          <span class="text-muted badge rounded ml-2  d-flex float-end">
                               {{  (auth()->user()->roles->pluck('name')->first() ? 'Empresa' : '') }}
                             {{ auth()->user()->colaborador?->sigla ? '-' . (auth()->user()->colaborador->sigla) : '-'. now()->format('d F Y') }}
@@ -261,7 +247,7 @@
                                 <!-- Botton de la modal d'ajout de Region-->
                                 <button type="button" class="btn btn-sm btn-outline-primary mr-4 float-end rounded-pill mt-1"
                                     data-bs-toggle="modal"
-                                    data-bs-target="#AdicionarColaboradorModal">
+                                    data-bs-target="#AdicionarDespesaModal">
                                     <i class="fas fa-plus"></i>
                                     <i class="fas fa-dollar"></i>
                                     {{ __('Despesa') }}
@@ -278,10 +264,12 @@
                     <table id="t_despesa" class="table table-bordered table-sm   table-hover border  table-striped">
                         <thead>
                             <tr>
+                                <th  scope="col">{{ __('#') }}</th>
                                 <th  scope="col">{{ __('Código') }}</th>
                                 <th  scope="col">{{ __('Motivo') }}</th>
                                 <th  scope="col">{{ __('Valor') }}</th>
                                  <th  scope="col">{{ __('Observações') }}</th>
+                                    <th  scope="col">{{ __('Registada') }}</th>
 
                                 <th   scope="col" class="text-center">{{ __('Ações') }}</th>
                             </tr>
@@ -289,52 +277,40 @@
                      <tbody>
                             @forelse($despesas as $despesa)
                                 <tr>
-                                    <td> {{ $despesa->codigo_despesa }}</td>
+                                    <td> {{ $despesa->id }}</td>
+                                        <td> {{ $despesa->codigo_despesa }}</td>
                                     <td> {{ $despesa->motivo_despesa }}</td>
-                                    <td> {{ $despesa->valor_despesa }}
+                                    <td> {{ number_format($despesa->valor_despesa) }}
                                      <td> {{ $despesa->comprovativo_despesa }}</td>
+                                     <td> {{ $despesa->created_at->format('d-m-Y') }}</td>
 
 
                                     <td class="d-flex justify-content-center align-items-center">
-                                        <!-- @can('loja.ver') Permissao So para quem pode criar loja -->
+
                                             <a href="#"
-                                            class="btn btn-sm me-2 text-primary btn-show-loja"
-                                            data-id="{{ $despesa->id }}"
-                                            data-codigo="{{ $despesa->codigo_despesa }}"
-                                            data-denominacao="{{ $despesa->motivo_despesa  }}"
-                                            data-telefone="{{ $despesa->valor_despesa  }}"
-                                            data-morada="{{ $despesa->comprovativo_despesa }}"
-                                            data-bs-toggle="modal"
-                                            data-bs-target="#ShowLojaModal">
-                                            <i class="fas fa-eye"></i>
-                                            </a>
-                                        <!-- @endcan -->
-                                        <!-- @can('loja.editar') Permissao So para quem pode editar dados loja -->
-                                            <a href="#"
-                                                class="btn btn-sm me-2 text-primary btn-edit-loja"
+                                                class="btn btn-sm me-2 text-primary btn-edit-despesa"
                                                 data-id="{{ $despesa->id }}"
-                                                data-codigo="{{ $despesa->codigo_despesa }}"
-                                                data-denominacao="{{ $despesa->motivo_despesa  }}"
-                                                data-telefone="{{ $despesa->valor_despesa  }}"
-                                                data-morada="{{ $despesa->comprovativo_despesa }}"
+                                                data-motivo-despesa="{{ $despesa->motivo_despesa  }}"
+                                                data-valor-despesa="{{ $despesa->valor_despesa  }}"
+                                                data-comprovativo-despesa="{{ $despesa->comprovativo_despesa }}"
                                                 data-bs-toggle="modal"
-                                                data-bs-target="#EditarLojaModal">
+                                                data-bs-target="#EditarDespesaModal"
+                                                title = "Editar">
                                                 <i class="fas fa-edit"></i>
                                             </a>
-                                        <!-- @endcan -->
-                                        <!-- @can('loja.apagar') Permissao So para quem pode apagar loja -->
+                                        {{-- <!-- @endcan --> --}}
+                                        {{-- <!-- @can('despesa.apagar') Permissao So para quem pode apagar loja --> --}}
                                             <a href="#"
                                                  data-id="{{ $despesa->id }}"
-                                                data-codigo="{{ $despesa->codigo_despesa }}"
-                                                data-denominacao="{{ $despesa->motivo_despesa  }}"
-                                                data-telefone="{{ $despesa->valor_despesa  }}"
-                                                data-morada="{{ $despesa->comprovativo_despesa }}"
+                                                data-motivo="{{ $despesa->motivo_despesa  }}"
+                                                data-codigo="{{ $despesa->codigo_despesa  }}"
                                                 data-bs-toggle="modal"
-                                                data-bs-target="#ExlcuirLojaModal"
-                                                class="btn btn-sm me-2 text-primary btn-sm btn-delete-loja">
+                                                data-bs-target="#ExlcuirDespesaModal"
+                                                class="btn btn-sm me-2 text-primary btn-sm btn-delete-despesa"
+                                                 title = "Excluir">
                                                 <i class="fas fa-trash"></i>
                                             </a>
-                                        <!-- @endcan -->
+                                        {{-- <!-- @endcan --> --}}
                                     </td>
                                 </tr>
                                  @empty
@@ -358,7 +334,9 @@
     <script>
         $(document).ready(function() {
             // $('#datatable').DataTable();
-            var table = $('#t_despesa').DataTable();
+            var table = $('#t_despesa').DataTable({
+                order : [[0, 'desc']]
+            });
 
         });
 
@@ -387,59 +365,44 @@
 
         // --- BOTÕES DE EDITAR ---
         document.addEventListener('DOMContentLoaded', function () {
-        const editButtons = document.querySelectorAll('.btn-edit-loja');
+        const editButtons = document.querySelectorAll('.btn-edit-despesa');
             editButtons.forEach(button => {
                 button.addEventListener('click', function () {
-                    const lojaId = this.getAttribute('data-edit-id');
-                    const lojaDescricao = this.getAttribute('data-edit-descricao');
-                    const lojaMorada = this.getAttribute('data-edit-morada');
-                    const lojaContacto = this.getAttribute('data-edit-contacto');
-                    const lojaTipo = this.getAttribute('data-edit-tipo');
-                    const lojaColaborador = this.getAttribute('data-edit-colaborador');
-                    const lojaRegiaoId = this.getAttribute('data-edit-regiao');
-                    const lojaSectorId = this.getAttribute('data-edit-sector');
-
-
+                    const despesaId = this.getAttribute('data-id');
+                    const despesaMotivo = this.getAttribute('data-motivo-despesa');
+                    const despesaValor = this.getAttribute('data-valor-despesa');
+                    const despesaComprovativo = this.getAttribute('data-comprovativo-despesa');
                     // Preencher os campos do modal com os dados do usuário
-                    document.getElementById('edit-descricao-loja').value = lojaDescricao;
-                    document.getElementById('edit-loja-morada').value = lojaMorada;
-                    document.getElementById('edit-tel-loja').value = lojaContacto;
-                    document.getElementById('edit-tipo-id').value = lojaTipo;
-                    document.getElementById('data-colaborador').value = lojaColaborador;
-                    document.getElementById('data-regiao').value = lojaRegiaoId;
-                    document.getElementById('data-sector').value = lojaSectorId;
-                         // Se não tiver perfil, selecionar a primeira opção
-                    if (!lojaTipo) {
-                        document.getElementById('edit-tipo-id').selectedIndex = 0;
-                    }
-
+                    document.getElementById('edit_motivo_despesa').value = despesaMotivo;
+                    document.getElementById('edit_valor_despesa').value = despesaValor;
+                    document.getElementById('edit_comprovativo_despesa').value = despesaComprovativo;
                     // Construir rota correta
-                    let route = document.getElementById('route-update-loja').value;
-                    route = route.replace(':id', lojaId);
+                    let route = document.getElementById('route-update-despesa').value;
+                    route = route.replace(':id', despesaId);
                     // Atualizar action do formulário
-                    document.getElementById('formEditarLoja').action = route;
+                    document.getElementById('formEditarDespesa').action = route;
 
                 }); //Fim de botao click
             }); // Fim botao editButtons
 
-      const deleteButtons = document.querySelectorAll('.btn-delete-loja');
+      const deleteButtons = document.querySelectorAll('.btn-delete-despesa');
              deleteButtons.forEach(button => {
 
                 button.addEventListener('click', function() {
                     // Id usuario
-                    const lojaId = this.getAttribute('data-loja-id');
-                    const lojaCodigo = this.getAttribute('data-loja-codigo');
-                    const lojaDescricao = this.getAttribute('data-loja-descricao');
+                    const despesaId = this.getAttribute('data-id');
+                    const despesaMotivo = this.getAttribute('data-motivo');
+                    const despesaCodigo = this.getAttribute('data-codigo');
                     //  const userPerfil = this.getAttribute('data-perfil');
                     //Mostrar nome no modal
 
-                    document.getElementById('delete-loja-codigo').textContent = lojaCodigo;
-                    document.getElementById('delete-loja-descricao').textContent = lojaDescricao;
+                    document.getElementById('delete-despesa-motivo').textContent = despesaMotivo;
+                    document.getElementById('delete-despesa-codigo').textContent = despesaCodigo;
                     // Se não tiver perfil, selecionar a primeira opção
 
                     // document.getElementById('delete-user-perfil').textContent = userPerfil || 'Sem Perfil';
-                    let route = document.getElementById('route-delete-loja').value;
-                    route = route.replace(':id', lojaId);
+                    let route = document.getElementById('route-delete-despesa').value;
+                    route = route.replace(':id', despesaId);
                     document.getElementById('formExcluirLoja').action = route;
 
                 });

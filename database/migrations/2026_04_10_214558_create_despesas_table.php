@@ -13,10 +13,10 @@ return new class extends Migration
     {
         Schema::create('despesas', function (Blueprint $table) {
             $table->id();
-            $table->string('codigo_depesa', 50)->nullable();
+            $table->string('codigo_despesa', 50)->nullable()->unique();
             $table->string('motivo_despesa', 200)->nullable();
-            $table->string('compravativo_despesa', )->nullable();
-            $table->decimal('valor_despesa', 10,2)->nullable();
+            $table->string('comprovativo_despesa', 191)->nullable();
+            $table->decimal('valor_despesa', 10,0)->nullable();
 
             //Relacionamentos
             $table->foreignId('loja_id')->nullable()->constrained('lojas');

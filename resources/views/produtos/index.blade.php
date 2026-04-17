@@ -22,52 +22,13 @@
                 </div>
                <!-- Corp de Modal-->
                <div class="modal-body">
-                <form method="POST" action="">
+                <form method="POST" action=" {{ route('produto.store') }}">
                         @csrf
-
-                         <!-- CHAMPS POUR PERFIL DE L'UTILISATEUR -->
-
-
-
-                            {{-- Tipo de Lojas --}}
-
-
-
-
-                            {{-- SO SUPER ADMINISTRADOR PODE ESCOLHER EMPRESARIO DA LOJA CASO NECESSAIO,  --}}
-                            @role('super_admin')
-                                <div class="row mb-3">
-                                    <label for="gerente_id" class="col-md-4 col-form-label text-md-end">{{ __('Gerente : ') }}</label>
-                                    <div class="col-md-6">
-                                        <select name="gerente_id" id="data-gerente" class="form-control data-colaborador @error('colaborador_id') is-invalid @enderror" required>
-                                            <option value="">Selecione um gerente</option>
-                                            @foreach($users as $user)
-                                                <option value="{{ $user->id }}">{{ $user->name }}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                </div>
-                            @endrole
-
-
-
-                            <div class="row mb-3">
-                                <label for="cod_produto" class="col-md-4 col-form-label text-md-end">{{ __('Codigo:') }}</label>
-                                <div class="col-md-6">
-                                    <input id="cod_produto" type="text" class="form-control @error('cod_produto') is-invalid @enderror" name="morada" value="{{ old('cod_produto') }}" required autocomplete="morada" autofocus>
-
-                                    @error('cod_produto')
-                                        <span class="invalid-feedback" role="alert">
-                                            <strong>{{ $message }}</strong>
-                                        </span>
-                                    @enderror
-                                </div>
-                            </div>
 
                             <div class="row mb-3">
                                 <label for="nome_produto" class="col-md-4 col-form-label text-md-end">{{ __('Nome: ') }}</label>
                                 <div class="col-md-6">
-                                    <input id="nome_produto" type="text" class="form-control @error('descricao_loja') is-invalid @enderror" name="nome_produto" value="{{ old('nome_produto') }}" required autocomplete="descricao_loja" autofocus>
+                                    <input id="nome_produto" type="text" class="form-control @error('nome_produto') is-invalid @enderror" name="nome_produto" value="{{ old('nome_produto') }}" required autocomplete="descricao_loja" autofocus>
                                     @error('nome_produto')
                                         <span class="invalid-feedback" role="alert">
                                             <strong>{{ $message }}</strong>
@@ -115,95 +76,46 @@
 
 
     {{-- EDITAR USUARIO MODAL --}}
-                <div class="modal fade" id="EditarLojaModal" tabindex="-1" aria-labelledby="tituloEditarLoja" aria-hidden="true">
+                <div class="modal fade" id="EditarProdutoModal" tabindex="-1" aria-labelledby="tituloEditarProduto" aria-hidden="true">
                     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
                         <div class="modal-content">
                             <div class="modal-header text-center">
-                                <h6 class="modal-title fs-5 h6 font-weight-bold text-primary" id="tituloEditarLoja">
+                                <h6 class="modal-title fs-5 h6 font-weight-bold text-primary" id="tituloEditarProduto">
                                     {{-- <i class="fas fa-store-alt"></i> --}}
                                     <i class="fas fa-edit me-2"></i>
                                     {{-- Titulo de modal para atualizar loja --}}
-                                  {{ __('Atualizar informações da Loja') }}
+                                  {{ __('Atualizar dados de Produto') }}
                                 </h6>
                                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                             </div>
                             <!-- Corp de Modal-->
-                            <form method="POST"  action="" id="formEditarLoja">
-                                <input type="hidden" id="route-update-loja" value="{{ route('loja.update', ':id') }}">
+                            <form method="POST"  action="" id="formEditarProduto">
+                                <input type="hidden" id="route-update-produto" value="{{ route('produto.update', ':id') }}">
                                 @csrf
                                 @method('PUT')
                                 <div class="modal-body">
-
-                                     <!-- CHAMPS POUR PERFIL DE L'UTILISATEUR -->
-                            <div class="row mb-3">
-                                <label for="regiao_id" class="col-md-4 col-form-label text-md-end">{{ __('Região: ') }}</label>
-                                    {{-- <input id="profil" type="text" class="form-control" name="profil"> --}}
-                                <div class="col-md-6">
-                                    <select name="regiao_id" id="data-regiao" class="form-control data-regiao @error('regiao') is-invalid @enderror" required>
-                                        <option value="">Selecione uma região</option>
-                                        @foreach($regioes as $regiao)
-                                            <option value="{{ $regiao->id }}"> {{ $regiao->cod_regiao }} - {{ $regiao->regiao }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="row mb-3">
-                                <label for="sector_id" class="col-md-4 col-form-label text-md-end">{{ __('Setor: ') }}</label>
-                                    {{-- <input id="profil" type="text" class="form-control" name="profil"> --}}
-                                <div class="col-md-6">
-                                    <select name="sector_id" id="data-sector" class="form-control data-sector @error('sector') is-invalid @enderror" required>
-                                        <option value="">Selecione um setor</option>
-                                        @foreach($sectores as $sector)
-                                            <option value="{{ $sector->id }}">{{ $sector->cod_sector }} - {{ $sector->sector }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
-
-
-                            {{-- SO SUPER ADMINISTRADOR PODE ESCOLHER EMPRESARIO DA LOJA CASO NECESSAIO,  --}}
-                            @role('super_admin')
-                                <div class="row mb-3">
-                                    <label for="colaborador_id" class="col-md-4 col-form-label text-md-end">{{ __('Proprietário: ') }}</label>
-                                    <div class="col-md-6">
-                                        <select name="colaborador_id" id="data-colaborador" class="form-control data-colaborador @error('colaborador_id') is-invalid @enderror" required>
-                                            <option value="">Selecione um proprietário</option>
-                                            @foreach($colaboradors as $colaborador)
-                                                <option value="{{ $colaborador->id }}">{{ $colaborador->sigla }}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                </div>
-                            @endrole
-                            {{-- SO SUPER ADMINISTRADOR PODE ESCOLHER EMPRESARIO DA LOJA CASO NECESSAIO,  --}}
-
-
-
-                                    {{-- Editar tipo de loja --}}
                                     <div class="row mb-3">
-                                        <label for="edit_tipo_id" class="col-md-4 col-form-label text-md-end">{{ __('Tipo de Loja: ') }}</label>
+                                        <label for="edit_nome_produto" class="col-md-4 col-form-label text-md-end">{{ __('Nome: ') }}</label>
                                         <div class="col-md-6">
-                                            <select name="edit_tipo_id" id="edit-tipo-id" class="form-control @error('edit_tipo_id') is-invalid @enderror" required>
-                                                <option value="">Selecione um tipo de loja</option>
-                                                @foreach($tipo_lojas as $tipo)
-                                                    <option value="{{ $tipo->id }}">{{ $tipo->id }} - {{ $tipo->tipo }}</option>
-                                                @endforeach
-                                            </select>
-                                            @error('edit_tipo_id')
+                                            <input id="edit_nome_produto" type="text" class="form-control
+                                            @error('edit_nome_produto') is-invalid @enderror" name="edit_nome_produto"
+                                            value="{{ old('edit_nome_produto') }}" required autocomplete="edit_nome_produto" autofocus>
+                                            @error('edit_nome_produto')
                                                 <span class="invalid-feedback" role="alert">
                                                     <strong>{{ $message }}</strong>
                                                 </span>
                                             @enderror
                                         </div>
                                     </div>
-
-                                    {{-- Editar colaborador responsável --}}
-                                    {{-- editar descrição da loja --}}
                                     <div class="row mb-3">
-                                        <label for="edit-descricao-loja" class="col-md-4 col-form-label text-md-end">{{ __('Descrição: ') }}</label>
+                                        <label for="edit_descricao_produto" class="col-md-4 col-form-label text-md-end">{{ __('Descrição: ') }}</label>
                                         <div class="col-md-6">
-                                            <input id="edit-descricao-loja" type="text" class="form-control @error('descricao_loja') is-invalid @enderror" name="descricao_loja" value="{{ old('descricao_loja') }}" required autocomplete="descricao_loja" autofocus>
-                                            @error('descricao_loja')
+                                            <input id="edit_descricao_produto" type="text" class="form-control
+                                            @error('edit_descricao_produto') is-invalid @enderror"
+                                                name="edit_descricao_produto"
+                                                value="{{ old('edit_descricao_produto') }}"
+                                                 autocomplete="edit_descricao_produto" autofocus>
+                                            @error('edit_descricao_produto')
                                                 <span class="invalid-feedback" role="alert">
                                                     <strong>{{ $message }}</strong>
                                                 </span>
@@ -211,12 +123,13 @@
                                         </div>
                                     </div>
 
-                                     <div class="row mb-3">
-                                        <label for="edit-loja-morada" class="col-md-4 col-form-label text-md-end">{{ __('Morada:') }}</label>
+                                    <div class="row mb-3">
+                                        <label for="edit_preco_produto" class="col-md-4 col-form-label text-md-end">{{ __('Preço : ') }}</label>
                                         <div class="col-md-6">
-                                            <input id="edit-loja-morada" type="text" class="form-control @error('morada') is-invalid @enderror" name="morada" value="{{ old('morada') }}" required autocomplete="morada" autofocus>
-
-                                            @error('morada')
+                                            <input id="edit_preco_produto"
+                                            type="number" class="form-control
+                                            @error('edit_preco_produto') is-invalid @enderror" name="edit_preco_produto" value="{{ old('edit_preco_produto') }}"  autocomplete="edit_preco_produto" autofocus>
+                                            @error('edit_preco_produto')
                                                 <span class="invalid-feedback" role="alert">
                                                     <strong>{{ $message }}</strong>
                                                 </span>
@@ -224,23 +137,13 @@
                                         </div>
                                     </div>
 
-                                     <div class="row mb-3">
-                                        <label for="edit-tel-loja" class="col-md-4 col-form-label text-md-end">{{ __('Contacto : ') }}</label>
-                                        <div class="col-md-6">
-                                            <input id="edit-tel-loja" type="text" class="form-control @error('tel_loja') is-invalid @enderror" name="tel_loja" value="{{ old('tel_loja') }}" required autocomplete="tel_loja" autofocus>
-                                            @error('tel_loja')
-                                                <span class="invalid-feedback" role="alert">
-                                                    <strong>{{ $message }}</strong>
-                                                </span>
-                                            @enderror
-                                        </div>
-                                    </div>
+
+                                <div class="modal-footer">
+                                    <button type="submit" form="formEditarProduto" class="btn btn-md btn-outline-primary    rounded-pill">
+                                        {{ __('Atualizar') }}
+                                    </button>
                                 </div>
-                             <div class="modal-footer">
-                                <button type="submit" form="formEditarLoja" class="btn btn-md btn-outline-primary    rounded-pill">
-                                    {{ __('Atualizar') }}
-                                </button>
-                            </div>
+                        </div>
                     </form> <!-- Fim do form de edição de usuário -->
                  </div>
             </div>
@@ -305,8 +208,6 @@
                 <div class="card-header">
                     <i class="fas fa-box"></i>
                     {{ __('Produtos') }}
-
-
                          <span class="text-muted badge rounded ml-2  d-flex float-end">
                               {{  (auth()->user()->roles->pluck('name')->first() ? 'Empresa' : '') }}
                             {{ auth()->user()->colaborador?->sigla ? '-' . (auth()->user()->colaborador->sigla) : '-'. now()->format('d F Y') }}
@@ -377,6 +278,7 @@
                         <thead>
                             <tr>
                                 <th  scope="col">{{ __('Código') }}</th>
+                                <th  scope="col">{{ __('Nome') }}</th>
                                 <th  scope="col">{{ __('Descrição') }}</th>
                                 <th  scope="col">{{ __('Preço') }}</th>
 
@@ -387,51 +289,50 @@
                             @forelse($produtos as $produto)
                                 <tr>
                                     <td> {{ $produto->cod_produto }}</td>
-                                    <td> {{ $produto->descricao_produto }}</td>
-                                     <td> {{ $loja->preco_produto }}</td>
-
+                                      <td class="text-capitalize"> {{ $produto->nome_produto }}</td>
+                                    <td class="text-capitalize"> {{ $produto->descricao_produto }}</td>
+                                     <td> {{number_format($produto->preco_produto) }}</td>
 
                                     <td class="d-flex justify-content-center align-items-center">
-                                        <!-- @can('loja.ver') Permissao So para quem pode criar loja -->
+                                        {{-- <!-- @can('loja.ver') Permissao So para quem pode criar loja --> --}}
                                             <a href="#"
-                                            class="btn btn-sm me-2 text-primary btn-show-loja"
-                                            data-id="{{ $loja->id }}"
-                                            data-codigo="{{ $loja->cod_loja }}"
-                                            data-denominacao="{{ $loja->descricao_loja }}"
-                                            data-morada="{{ $loja->bairro_loja }}"
-                                            data-telefone="{{ $loja->tel_loja }}"
-                                            data-bs-toggle="modal"
-                                            data-bs-target="#ShowLojaModal">
-                                            <i class="fas fa-eye"></i>
-                                            </a>
-                                        <!-- @endcan -->
-                                        <!-- @can('loja.editar') Permissao So para quem pode editar dados loja -->
-                                            <a href="#"
-                                                class="btn btn-sm me-2 text-primary btn-edit-loja"
-                                                data-edit-id="{{ $loja->id }}"
-                                                data-edit-descricao="{{ $loja->descricao_loja }}"
-                                                data-edit-morada="{{ $loja->bairro_loja }}"
-                                                data-edit-contacto="{{ $loja->tel_loja }}"
-                                                data-edit-tipo="{{ $loja->tipo_id }}"
-                                                data-edit-sector="{{ $loja->sector_id }}"
-                                                data-edit-regiao="{{ $loja->regiao_id }}"
-                                                data-edit-colaborador="{{ $loja->colaborador_id }}"
+                                                class="btn btn-sm me-2 text-primary btn-show-loja"
+                                                data-id="{{ $produto->id }}"
+                                                data-cod_produto="{{ $produto->cod_produto }}"
+                                                data-nome_produto="{{ $produto->nome_produto }}"
+                                                data-descricao_produto="{{ $produto->descricao_produto }}"
+                                                data-preco_produto="{{ $produto->preco_produto }}"
                                                 data-bs-toggle="modal"
-                                                data-bs-target="#EditarLojaModal">
+                                                title="Detalhes"
+                                                data-bs-target="#ShowLojaModal">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                        {{-- <!-- @endcan --> --}}
+                                        {{-- <!-- @can('loja.editar') Permissao So para quem pode editar dados loja --> --}}
+                                            <a href="#"
+                                                class="btn btn-sm me-2 text-primary btn-edit-produto"
+                                                edit-id="{{ $produto->id }}"
+                                                edit-nome_produto="{{ $produto->nome_produto }}"
+                                                edit-descricao_produto="{{ $produto->descricao_produto }}"
+                                                edit-preco_produto="{{ $produto->preco_produto }}"
+                                                data-bs-toggle="modal"
+                                                title="Editar"
+                                                data-bs-target="#EditarProdutoModal">
                                                 <i class="fas fa-edit"></i>
                                             </a>
-                                        <!-- @endcan -->
-                                        <!-- @can('loja.apagar') Permissao So para quem pode apagar loja -->
+                                        {{-- <!-- @endcan --> --}}
+                                        {{-- <!-- @can('loja.apagar') Permissao So para quem pode apagar loja --> --}}
                                             <a href="#"
-                                                data-loja-id="{{ $loja->id }}"
-                                                data-loja-codigo="{{ $loja->cod_loja }}"
-                                                data-loja-descricao="{{ $loja->descricao_loja }}"
+                                                data-produto-id="{{ $produto->id }}"
+                                                data-produto-codigo="{{ $produto->cod_produto }}"
+                                                data-produto-descricao="{{ $produto->nome_produto }}"
                                                 data-bs-toggle="modal"
-                                                data-bs-target="#ExlcuirLojaModal"
-                                                class="btn btn-sm me-2 text-primary btn-sm btn-delete-loja">
+                                                data-bs-target="#ExlcuirProdutoModal"
+                                                title="Excluir"
+                                                class="btn btn-sm me-2 text-primary btn-sm btn-delete-produto">
                                                 <i class="fas fa-trash"></i>
                                             </a>
-                                        <!-- @endcan -->
+                                        {{-- <!-- @endcan --> --}}
                                     </td>
                                 </tr>
                                  @empty
@@ -443,7 +344,8 @@
                         {{ $produtos->links() }}
                     </div>
                 </div>
-                </div>
+                {{-- fim de div responsive table --}}
+            </div>
             </div>
         </div>
     </div>
@@ -484,37 +386,26 @@
 
         // --- BOTÕES DE EDITAR ---
         document.addEventListener('DOMContentLoaded', function () {
-        const editButtons = document.querySelectorAll('.btn-edit-loja');
+        const editButtons = document.querySelectorAll('.btn-edit-produto');
             editButtons.forEach(button => {
                 button.addEventListener('click', function () {
-                    const lojaId = this.getAttribute('data-edit-id');
-                    const lojaDescricao = this.getAttribute('data-edit-descricao');
-                    const lojaMorada = this.getAttribute('data-edit-morada');
-                    const lojaContacto = this.getAttribute('data-edit-contacto');
-                    const lojaTipo = this.getAttribute('data-edit-tipo');
-                    const lojaColaborador = this.getAttribute('data-edit-colaborador');
-                    const lojaRegiaoId = this.getAttribute('data-edit-regiao');
-                    const lojaSectorId = this.getAttribute('data-edit-sector');
+                    const produtoId = this.getAttribute('edit-id');
+                    const produtoNome = this.getAttribute('edit-nome_produto');
+                    const produtoDescricao = this.getAttribute('edit-descricao_produto');
+                    const produtoPreco = this.getAttribute('edit-preco_produto');
+
 
 
                     // Preencher os campos do modal com os dados do usuário
-                    document.getElementById('edit-descricao-loja').value = lojaDescricao;
-                    document.getElementById('edit-loja-morada').value = lojaMorada;
-                    document.getElementById('edit-tel-loja').value = lojaContacto;
-                    document.getElementById('edit-tipo-id').value = lojaTipo;
-                    document.getElementById('data-colaborador').value = lojaColaborador;
-                    document.getElementById('data-regiao').value = lojaRegiaoId;
-                    document.getElementById('data-sector').value = lojaSectorId;
-                         // Se não tiver perfil, selecionar a primeira opção
-                    if (!lojaTipo) {
-                        document.getElementById('edit-tipo-id').selectedIndex = 0;
-                    }
+                    document.getElementById('edit_nome_produto').value = produtoNome;
+                    document.getElementById('edit_preco_produto').value = produtoPreco;
+                    document.getElementById('edit_descricao_produto').value = produtoDescricao;
 
                     // Construir rota correta
-                    let route = document.getElementById('route-update-loja').value;
-                    route = route.replace(':id', lojaId);
+                    let route = document.getElementById('route-update-produto').value;
+                    route = route.replace(':id', produtoId);
                     // Atualizar action do formulário
-                    document.getElementById('formEditarLoja').action = route;
+                    document.getElementById('formEditarProduto').action = route;
 
                 }); //Fim de botao click
             }); // Fim botao editButtons
@@ -546,7 +437,6 @@
 
 
         });
-
 
 
     </script>

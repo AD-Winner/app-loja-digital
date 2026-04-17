@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Loja;
+use App\Models\Produto;
 use App\Models\Regiao;
 use App\Models\Sector;
 use App\Models\TipoLoja;
@@ -80,7 +81,7 @@ class HomeController extends Controller
 
          if ($user->hasRole('seller')){
             // TIPO 2 = INDIVIDUAL
-          
+
                 $loja = Loja::where('colaborador_id', $colaborador_id)
                 // ->where('gerente_id', $user->loja_id)
                 ->first();
@@ -88,11 +89,13 @@ class HomeController extends Controller
                 // transformar em coleção para a view funcionar igual
                 $lojas = collect([$loja]);
                 $tot = 1;
-
+                //Selecionar Produto da loja
+                $produtos = Produto::where('colaborador_id', $colaborador_id)
+                    ->where('loja_id', $loja->id)->paginate(25);
                 // dd($lojas[0]->cod_loja);
-                return view('home', compact('lojas','tot','tipo_loja'));
+                return view('home', compact('lojas','tot','tipo_loja', 'produtos'));
 
-             
+
         }
         return view('home');
     }

@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Produto;
 use App\Http\Requests\StoreProdutoRequest;
 use App\Http\Requests\UpdateProdutoRequest;
+use App\Models\Produto;
+use Illuminate\Support\Str;
 
 class ProdutoController extends Controller
 {
@@ -94,6 +95,44 @@ class ProdutoController extends Controller
     public function store(StoreProdutoRequest $request)
     {
         //
+        try {
+            //code...
+            // dd($request);
+            $request->validated([
+               'nome_produto' => 'required|string|max:191',
+               'descricao_produto' => 'nullable|string|max:191',
+               'preco_produto' => 'nullable|numeric',
+            ]);
+
+            $user = auth()->user();
+            $loja_id = $user->loja_id;
+            $colaborado_id = $user->colaborador_id;
+
+            if ($user->hasRole('manager')){
+                $produto = new Produto();
+
+                $produto->nome_produto = Str::squish($request->input('nome_produto'));
+                $produto->descricao_produto = Str::squish($request->input('descricao_produto'));
+                $produto->preco_produto = Str::squish($request->input('preco_produto'));
+                $produto->colaborador_id = $colaborado_id;
+                $produto->loja_id = $loja_id;
+                $produto->inserted_by = $user->id;
+                $produto->save();
+
+                return redirect()
+                    ->route('produto.index')
+                    ->with('seccess', 'Dados de Produto registado com sucesso.');
+            }
+        } catch (\Throwable $th) {
+            //throw $th;
+            if (config('app.debug')){
+                return back()->with('error',
+                      'Erro : '.$th->getMessage());
+            }
+
+            return redirect()->route('produto.index')
+            ->with('error', 'Houve erro ao registar dados de Produto. Tente de novo');
+        }
     }
 
     /**
@@ -118,6 +157,12 @@ class ProdutoController extends Controller
     public function update(UpdateProdutoRequest $request, Produto $produto)
     {
         //
+        try {
+            //code...
+            dd($request);
+        } catch (\Throwable $th) {
+            //throw $th;
+        }
     }
 
     /**

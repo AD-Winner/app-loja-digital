@@ -14,10 +14,10 @@ return new class extends Migration
         Schema::create('produtos', function (Blueprint $table) {
             $table->id();
 
-            $table->string('cod_produto', 50)->nullable();
-            $table->string('nome_produto', 255)->nullable();
-            $table->string('descricao_produto', 255)->nullable();
-            $table->decimal('preco_produto', 10,2)->nullable();
+            $table->string('cod_produto', 50)->nullable()->unique();
+            $table->string('nome_produto', 191);
+            $table->string('descricao_produto', 191)->nullable();
+            $table->decimal('preco_produto', 10,0)->nullable();
 
 
             //Relacionamentos
